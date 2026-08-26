@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Card Catalog — Notes</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="app-title">Card Catalog</h1>
+      <label class="search-plate">
+        <input class="search-input" type="search" placeholder="Search notes by title or content" aria-label="Search notes">
+      </label>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="new-note">
+      <form class="note-form" novalidate>
+        <div class="card card-form">
+          <div class="card-body">
+            <input class="note-title" name="title" type="text" placeholder="Title" autocomplete="off">
+            <div class="field-error title-error" aria-live="polite"></div>
+            <textarea class="note-content" name="content" rows="6" placeholder="Write your note here..."></textarea>
+            <div class="field-error content-error" aria-live="polite"></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn stamp-btn" type="submit">File Note</button>
+            <button class="btn btn-ghost cancel-btn" type="button" hidden>Cancel</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="notes-list" aria-live="polite">
+      <div class="grid" id="notesGrid"></div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
